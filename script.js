@@ -49,11 +49,21 @@ const categoryLabels = {
   articles: "ARTICLES & BLOGS"
 };
 
+
 function makePublishedCard(item) {
   const article = document.createElement("article");
   article.className = "card";
   if (item.featured) article.classList.add("featured");
   article.dataset.publishedId = item.id || "";
+
+  if (item.coverImage) {
+    const image = document.createElement("img");
+    image.className = "cover-image";
+    image.src = item.coverImage;
+    image.alt = item.title || "Writing cover image";
+    image.loading = "lazy";
+    article.appendChild(image);
+  }
 
   const tag = document.createElement("p");
   tag.className = "tag";
