@@ -234,17 +234,17 @@ footer a{text-decoration:none}
 }
 
 
-/* DESKTOP HERO IMAGE — PROPORTION FIX */
+
+/* DESKTOP — SHOW THE COMPLETE HERO IMAGE */
 
 @media (min-width: 821px) {
   .hero-art {
-    width: 100%;
-    max-width: 100%;
-    height: auto;
+    height: 520px;
     min-height: 0;
-    aspect-ratio: 16 / 10;
-    background-size: cover;
-    background-position: center center;
-    border-radius: 4px;
+    aspect-ratio: auto;
+    background-size: contain !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-color: #e9e2d6;
   }
 }
