@@ -227,3 +227,31 @@ footer a{text-decoration:none}
     background-position: center;
   }
 }
+
+/* HERO WRITING DESK IMAGE */
+.hero-art {
+  background-image: url("./images/hero-writing-desk.png") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  border-radius: 8px !important;
+  min-height: 560px;
+}
+
+.hero-art .moon,
+.hero-art .hill,
+.hero-art .star,
+.hero-art .art-note {
+  display: none !important;
+}
+
+.hero-art .art-caption {
+  color: #fff4df;
+  text-shadow: 0 2px 8px rgba(0,0,0,.7);
+}
+
+@media (max-width: 700px) {
+  .hero-art {
+    min-height: 340px;
+  }
+}
