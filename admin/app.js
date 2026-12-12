@@ -1,6 +1,6 @@
 const cfg=window.PORTFOLIO_CONFIG, api=cfg.oauthWorkerUrl;
 const $=id=>document.getElementById(id);
-let session=sessionStorage.getItem("writing_session"), writings=[];
+let session=sessionStorage.getItem("writing_session"), writings=[], currentCoverImage="";
 function status(s){$("status").textContent=s}
 async function call(path,opts={}) {
  const r=await fetch(api+path,{...opts,headers:{"Content-Type":"application/json",...(session?{Authorization:"Bearer "+session}:{}),...(opts.headers||{})}});
