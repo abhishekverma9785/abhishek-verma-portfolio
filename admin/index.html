@@ -12,7 +12,22 @@
 <label>Title<input id="title" maxlength="180" placeholder="रचना का शीर्षक"></label>
 <label>Category<select id="category"><option value="poetry">Poetry & Prose</option><option value="stories">Short Stories</option><option value="screenwriting">Screenwriting</option><option value="articles">Articles & Blogs</option></select></label>
 <label>Short excerpt<textarea id="excerpt" rows="2" placeholder="एक छोटी-सी झलक..."></textarea></label>
-<label>Full writing<textarea id="body" rows="10" placeholder="अपनी पूरी रचना यहाँ लिखें..."></textarea></label>
+
+<label>Full writing</label>
+
+<div class="editor-toolbar" aria-label="Writing formatting">
+  <button type="button" data-command="bold"><b>B</b></button>
+  <button type="button" data-command="italic"><i>I</i></button>
+  <button type="button" data-command="formatBlock" data-value="h2">Heading</button>
+  <button type="button" data-command="formatBlock" data-value="blockquote">Quote</button>
+  <button type="button" data-command="insertUnorderedList">• List</button>
+  <button type="button" data-command="removeFormat">Clear formatting</button>
+</div>
+
+<div id="body" class="writing-editor" contenteditable="true"
+     role="textbox" aria-multiline="true"
+     data-placeholder="अपनी पूरी रचना यहाँ लिखें..."></div>
+
 <label class="check"><input type="checkbox" id="published" checked> Publish on website</label>
 <button id="save">Save writing</button>
 <h2>Your writings</h2><div id="items"></div>
