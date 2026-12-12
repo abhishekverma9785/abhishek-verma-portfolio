@@ -1003,3 +1003,15 @@ button:focus-visible {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* HERO IMAGE — FIX CROPPING */
+.hero-art {
+  width: 100% !important;
+  aspect-ratio: 1000 / 732 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  background-size: contain !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  overflow: visible !important;
+}
