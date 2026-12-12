@@ -1,0 +1,39 @@
+const cfg=window.PORTFOLIO_CONFIG, api=cfg.oauthWorkerUrl;
+const $=id=>document.getElementById(id);
+let session=sessionStorage.getItem("writing_session"), writings=[];
+function status(s){$("status").textContent=s}
+async function call(path,opts={}) {
+ const r=await fetch(api+path,{...opts,headers:{"Content-Type":"application/json",...(session?{Authorization:"Bearer "+session}:{}),...(opts.headers||{})}});
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok) throw new Error(d.error||"Request failed");
+ return d;
+}
+async function load(){
+ const me=await call("/api/me"); $("account").textContent="Signed in as "+me.login;
+ const d=await call("/api/writings"); writings=d.data.writings||[]; render();
+ $("login").hidden=true;$("editor").hidden=false;status("You are signed in. Add a new piece below.");
+}
+function render(){
+ $("items").innerHTML="";
+ writings.forEach((w,i)=>{const el=document.createElement("div");el.className="item";
+ const t=document.createElement("strong");t.textContent=w.title;
+ const s=document.createElement("small");s.textContent=" · "+w.category+" · "+w.status;
+ const b=document.createElement("button");b.className="secondary";b.textContent="Edit";b.onclick=()=>{ $("title").value=w.title;$("category").value=w.category;$("excerpt").value=w.excerpt;$("body").value=w.body;$("published").checked=w.status==="published";$("save").dataset.edit=String(i);window.scrollTo({top:0,behavior:"smooth"});};
+ el.append(t,s,b);$("items").append(el);});
+}
+$("login").onclick=()=>location.href=api+"/auth/login";
+$("save").onclick=async()=>{
+ const title=$("title").value.trim(),body=$("body").value.trim();
+ if(!title||!body){status("Please enter a title and the full writing.");return;}
+ const item={id:$("save").dataset.edit!==undefined?writings[Number($("save").dataset.edit)].id:crypto.randomUUID(),title,category:$("category").value,excerpt:$("excerpt").value.trim(),body,status:$("published").checked?"published":"draft",updatedAt:new Date().toISOString()};
+ const i=$("save").dataset.edit;
+ if(i!==undefined){writings[Number(i)]=item;delete $("save").dataset.edit;}else writings.unshift(item);
+ try{await call("/api/writings",{method:"POST",body:JSON.stringify({writings})});status("Saved successfully to GitHub.");render();$("title").value=$("excerpt").value=$("body").value="";}
+ catch(e){status(e.message);}
+};
+$("logout").onclick=async()=>{try{await call("/api/logout",{method:"POST"});}catch{}sessionStorage.removeItem("writing_session");session=null;location.reload();};
+(async()=>{
+ const hash=new URLSearchParams(location.hash.slice(1)),ticket=hash.get("ticket");
+ if(ticket){history.replaceState(null,"",location.pathname);try{const d=await call("/api/exchange",{method:"POST",body:JSON.stringify({ticket})});session=d.session;sessionStorage.setItem("writing_session",session);}catch(e){status(e.message);}}
+ if(session){try{await load();}catch(e){sessionStorage.removeItem("writing_session");session=null;status("Please sign in with GitHub.");}}
+})();
