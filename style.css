@@ -256,21 +256,21 @@ footer a{text-decoration:none}
   }
 }
 
-/* FINAL HERO IMAGE DESIGN */
+
+/* HERO — WRITER'S DESK IMAGE */
 
 .hero-art {
   display: block !important;
   width: 100% !important;
-  max-width: none !important;
-  min-height: 560px !important;
-  height: 100% !important;
-  background-color: #e9e2d6 !important;
-  background-image: url("https://raw.githubusercontent.com/abhishekverma9785/abhishek-verma-portfolio/main/images/abhishek-writing-desk-hero.png") !important;
-  background-size: cover !important;
+  max-width: 100% !important;
+  min-height: 520px !important;
+  height: 520px !important;
+  background-color: #e9e2d6;
+  background-image: url("https://raw.githubusercontent.com/abhishekverma9785/abhishek-verma-portfolio/main/images/abhishek-writing-desk-hero.png");
+  background-size: contain !important;
   background-position: center center !important;
   background-repeat: no-repeat !important;
-  border-radius: 4px !important;
-  overflow: hidden;
+  border-radius: 4px;
 }
 
 .hero-art .art-caption {
@@ -281,6 +281,7 @@ footer a{text-decoration:none}
   .hero-art {
     min-height: 350px !important;
     height: 350px !important;
+    background-size: contain !important;
     background-position: center center !important;
   }
 }
