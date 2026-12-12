@@ -71,12 +71,13 @@ function render(){
 
 $("login").onclick=()=>location.href=api+"/auth/login";
 $("save").onclick=async()=>{
- const title=$("title").value.trim(),body=$("body").value.trim();
+ const title=$("title").value.trim(),body=$("body").innerHTML.trim();
  if(!title||!body){status("Please enter a title and the full writing.");return;}
  const item={id:$("save").dataset.edit!==undefined?writings[Number($("save").dataset.edit)].id:crypto.randomUUID(),title,category:$("category").value,excerpt:$("excerpt").value.trim(),body,status:$("published").checked?"published":"draft",updatedAt:new Date().toISOString()};
  const i=$("save").dataset.edit;
  if(i!==undefined){writings[Number(i)]=item;delete $("save").dataset.edit;}else writings.unshift(item);
- try{await call("/api/writings",{method:"POST",body:JSON.stringify({writings})});status("Saved successfully to GitHub.");render();$("title").value=$("excerpt").value=$("body").value="";}
+ try{await call("/api/writings",{method:"POST",body:JSON.stringify({writings})});status("Saved successfully to GitHub.");render();$("title").value=$("excerpt").value="";
+$("body").innerHTML="";}
  catch(e){status(e.message);}
 };
 $("logout").onclick=async()=>{try{await call("/api/logout",{method:"POST"});}catch{}sessionStorage.removeItem("writing_session");session=null;location.reload();};
