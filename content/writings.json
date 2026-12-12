@@ -1,3 +1,13 @@
 {
-  "writings": []
+  "writings": [
+    {
+      "id": "d272f81d-0df6-405e-a763-a80fb5e2d3e0",
+      "title": "dfh sjkldh",
+      "category": "poetry",
+      "excerpt": "sdfhaskljhd",
+      "body": "dhfskjaksdhf ksdhfksadh fkajshdf kashdfkashdfkjas",
+      "status": "draft",
+      "updatedAt": "2026-12-12T13:08:49.834Z"
+    }
+  ]
 }
