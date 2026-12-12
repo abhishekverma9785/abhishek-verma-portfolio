@@ -1,0 +1,8 @@
+name = "abhishek-verma-publishing"
+main = "worker.js"
+compatibility_date = "2026-12-12"
+
+# Create a Cloudflare KV namespace and bind it as SESSIONS before deploying:
+# [[kv_namespaces]]
+# binding = "SESSIONS"
+# id = "YOUR_KV_NAMESPACE_ID"
