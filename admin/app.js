@@ -86,6 +86,15 @@ function render(){
       $("category").value=w.category;
       $("excerpt").value=w.excerpt;
       $("body").innerHTML=w.body;
+     currentCoverImage = w.coverImage || "";
+$("coverImage").value = "";
+
+if (currentCoverImage) {
+  $("coverPreview").src = currentCoverImage;
+  $("coverPreviewWrap").hidden = false;
+} else {
+  $("coverPreviewWrap").hidden = true;
+}
       $("published").checked=w.status==="published";
       $("save").dataset.edit=String(i);
       window.scrollTo({top:0,behavior:"smooth"});
