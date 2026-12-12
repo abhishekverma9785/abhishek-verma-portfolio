@@ -86,3 +86,15 @@ $("logout").onclick=async()=>{try{await call("/api/logout",{method:"POST"});}cat
  if(ticket){history.replaceState(null,"",location.pathname);try{const d=await call("/api/exchange",{method:"POST",body:JSON.stringify({ticket})});session=d.session;sessionStorage.setItem("writing_session",session);}catch(e){status(e.message);}}
  if(session){try{await load();}catch(e){sessionStorage.removeItem("writing_session");session=null;status("Please sign in with GitHub.");}}
 })();
+
+document.querySelectorAll(".editor-toolbar [data-command]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    const editor=$("body");
+    editor.focus();
+
+    const command=button.dataset.command;
+    const value=button.dataset.value || null;
+
+    document.execCommand(command,false,value);
+  });
+});
