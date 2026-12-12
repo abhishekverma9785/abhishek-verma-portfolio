@@ -34,7 +34,7 @@ function render(){
       $("title").value=w.title;
       $("category").value=w.category;
       $("excerpt").value=w.excerpt;
-      $("body").value=w.body;
+      $("body").innerHTML=w.body;
       $("published").checked=w.status==="published";
       $("save").dataset.edit=String(i);
       window.scrollTo({top:0,behavior:"smooth"});
