@@ -391,3 +391,295 @@
 
 </body>
 </html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Read writings by Abhishek Verma.">
+  <title>Reading | Abhishek Verma</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f8f5ef;
+      color: #30291f;
+      font-family: "Noto Serif Devanagari", serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      padding: 22px 7%;
+      border-bottom: 1px solid #e8dfd2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "DM Sans", sans-serif;
+    }
+
+    .brand { font-size: 17px; font-weight: 600; }
+    .back { font-size: 13px; color: #806b54; }
+
+    .article {
+      max-width: 850px;
+      margin: 65px auto;
+      padding: 0 24px;
+    }
+
+    .category {
+      color: #9b7954;
+      font: 600 12px "DM Sans", sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(30px, 6vw, 48px);
+      line-height: 1.5;
+      font-weight: 600;
+      margin: 18px 0;
+    }
+
+    .excerpt {
+      color: #827667;
+      font-size: 17px;
+      line-height: 1.9;
+    }
+
+    .cover {
+      width: 100%;
+      max-height: 480px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin: 35px 0;
+    }
+
+    .content {
+      font-size: 19px;
+      line-height: 2.15;
+      overflow-wrap: anywhere;
+    }
+
+    .content p { margin: 0 0 25px; }
+    .content h2 { font-size: 27px; margin: 35px 0 18px; }
+    .content blockquote {
+      border-left: 3px solid #b49a78;
+      padding-left: 20px;
+      color: #806b54;
+      font-style: italic;
+      margin: 30px 0;
+    }
+
+    .content ul, .content ol { padding-left: 28px; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 45px;
+      font-family: "DM Sans", sans-serif;
+    }
+
+    .actions button {
+      border: 1px solid #d8cbb8;
+      background: transparent;
+      padding: 12px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      color: #493b2d;
+    }
+
+    .actions button:hover { background: #eee6d9; }
+
+    .navigation {
+      border-top: 1px solid #e8dfd2;
+      margin-top: 60px;
+      padding-top: 25px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      font-family: "DM Sans", sans-serif;
+      font-size: 14px;
+    }
+
+    .navigation a { color: #806b54; }
+
+    .footer {
+      text-align: center;
+      padding: 35px 15px;
+      color: #9a8d7d;
+      font: 12px "DM Sans", sans-serif;
+    }
+
+    .message { text-align: center; padding: 100px 20px; }
+
+    @media(max-width:600px) {
+      .article { margin: 40px auto; }
+      .content { font-size: 17px; }
+      .topbar { padding: 18px 20px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="./">Abhishek Verma</a>
+    <a class="back" href="./">← Back to writings</a>
+  </header>
+
+  <main id="app" class="article">
+    <div class="message">Loading your reading experience...</div>
+  </main>
+
+  <footer class="footer">
+    © <span id="year"></span> Abhishek Verma · Written with feeling.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const app = document.getElementById("app");
+    const params = new URLSearchParams(window.location.search);
+    const writingId = params.get("id");
+
+    const labels = {
+      poetry: "Poetry & Prose",
+      stories: "Short Stories",
+      screenwriting: "Screenwriting",
+      articles: "Articles & Blogs"
+    };
+
+    function safeContent(html) {
+      const parsed = new DOMParser().parseFromString(
+        String(html || ""), "text/html"
+      );
+
+      const allowed = [
+        "P", "BR", "H2", "BLOCKQUOTE",
+        "UL", "OL", "LI", "STRONG",
+        "B", "EM", "I"
+      ];
+
+      function clean(node) {
+        [...node.childNodes].forEach(child => {
+          if (child.nodeType === Node.TEXT_NODE) return;
+
+          if (child.nodeType !== Node.ELEMENT_NODE) {
+            child.remove();
+            return;
+          }
+
+          if (!allowed.includes(child.tagName)) {
+            child.replaceWith(...child.childNodes);
+          } else {
+            [...child.attributes].forEach(attr =>
+              child.removeAttribute(attr.name)
+            );
+            clean(child);
+          }
+        });
+      }
+
+      clean(parsed.body);
+      return parsed.body.innerHTML;
+    }
+
+    function render(writings) {
+      const published = writings.filter(w => w.status === "published");
+      const index = published.findIndex(w => w.id === writingId);
+      const item = published[index];
+
+      if (!item) {
+        app.innerHTML = `
+          <div class="message">
+            <h2>Writing not found</h2>
+            <p>This piece may have been removed or is not published.</p>
+            <a href="./">Return to homepage</a>
+          </div>`;
+        return;
+      }
+
+      document.title = item.title + " | Abhishek Verma";
+
+      const cover = item.coverImage
+        ? `<img class="cover" src="${item.coverImage.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" alt="Cover image for ${escapeText(item.title)}">`
+        : "";
+
+      const previous = index < published.length - 1
+        ? `<a href="reading.html?id=${encodeURIComponent(published[index + 1].id)}">← Previous writing</a>`
+        : "<span></span>";
+
+      const next = index > 0
+        ? `<a href="reading.html?id=${encodeURIComponent(published[index - 1].id)}">Next writing →</a>`
+        : "<span></span>";
+
+      app.innerHTML = `
+        <p class="category">${escapeText(labels[item.category] || "Selected Writing")}</p>
+        <h1>${escapeText(item.title)}</h1>
+        <p class="excerpt">${escapeText(item.excerpt || "")}</p>
+        ${cover}
+        <div class="content">${safeContent(item.body)}</div>
+
+        <div class="actions">
+          <button id="share">Share on WhatsApp ↗</button>
+          <button id="copy">Copy reading link</button>
+        </div>
+
+        <nav class="navigation">
+          ${previous}
+          ${next}
+        </nav>
+      `;
+
+      document.getElementById("share").onclick = () => {
+        const url = window.location.href;
+        const text = encodeURIComponent(item.title + " — " + url);
+        window.open("https://wa.me/?text=" + text, "_blank");
+      };
+
+      document.getElementById("copy").onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          document.getElementById("copy").textContent = "Link copied!";
+        } catch {
+          document.getElementById("copy").textContent =
+            "Please copy the page address manually.";
+        }
+      };
+    }
+
+    function escapeText(value) {
+      return String(value || "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char]);
+    }
+
+    if (!writingId) {
+      app.innerHTML = '<div class="message">No writing selected. <a href="./">Return home</a>.</div>';
+    } else {
+      fetch("content/writings.json")
+        .then(response => {
+          if (!response.ok) throw new Error("Could not load writings");
+          return response.json();
+        })
+        .then(data => render(data.writings || []))
+        .catch(() => {
+          app.innerHTML = '<div class="message">Unable to load this writing. Please try again later.</div>';
+        });
+    }
+  </script>
+</body>
+</html>
