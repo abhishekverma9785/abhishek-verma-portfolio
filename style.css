@@ -255,3 +255,32 @@ footer a{text-decoration:none}
     min-height: 340px;
   }
 }
+
+/* FINAL HERO IMAGE DESIGN */
+
+.hero-art {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 560px !important;
+  height: 100% !important;
+  background-color: #e9e2d6 !important;
+  background-image: url("https://raw.githubusercontent.com/abhishekverma9785/abhishek-verma-portfolio/main/images/abhishek-writing-desk-hero.png") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  border-radius: 4px !important;
+  overflow: hidden;
+}
+
+.hero-art .art-caption {
+  display: none !important;
+}
+
+@media (max-width: 700px) {
+  .hero-art {
+    min-height: 350px !important;
+    height: 350px !important;
+    background-position: center center !important;
+  }
+}
