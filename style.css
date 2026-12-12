@@ -190,3 +190,40 @@ footer a{text-decoration:none}
     font-size: 21px;
   }
 }
+
+/* NEW LITERARY HERO IMAGE */
+
+.hero-art {
+  position: relative;
+  min-height: 560px;
+  overflow: hidden;
+  background-image: url("images/hero-writing-desk.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Remove the old CSS moon and landscape */
+.hero-art .moon,
+.hero-art .hill,
+.hero-art .star,
+.hero-art .art-note {
+  display: none;
+}
+
+/* Keep a subtle caption over the image */
+.hero-art .art-caption {
+  position: absolute;
+  right: 24px;
+  bottom: 22px;
+  color: #fff4df;
+  font-size: 14px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+@media (max-width: 700px) {
+  .hero-art {
+    min-height: 340px;
+    background-position: center;
+  }
+}
