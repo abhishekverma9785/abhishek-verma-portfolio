@@ -41,6 +41,24 @@ async function uploadCoverImage(file) {
   return result.imageUrl;
 }
 
+$("coverImage").addEventListener("change", () => {
+  const file = $("coverImage").files[0];
+
+  if (!file) return;
+
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    status("Please select a JPG, PNG or WEBP image.");
+    $("coverImage").value = "";
+    return;
+  }
+
+  const preview = $("coverPreview");
+  const wrap = $("coverPreviewWrap");
+
+  preview.src = URL.createObjectURL(file);
+  wrap.hidden = false;
+});
+
 async function load(){
  const me=await call("/api/me"); $("account").textContent="Signed in as "+me.login;
  const d=await call("/api/writings"); writings=d.data.writings||[]; render();
