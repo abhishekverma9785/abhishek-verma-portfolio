@@ -1,13 +1,3 @@
 {
-  "writings": [
-    {
-      "id": "55363246-2f94-4c07-913c-a99b42579404",
-      "title": "मेरी पहली कविता",
-      "category": "poetry",
-      "excerpt": "कुछ नहीं",
-      "body": "जस्ट फॉर टेस्टिंग पर्पस",
-      "status": "published",
-      "updatedAt": "2026-12-12T12:53:09.222Z"
-    }
-  ]
+  "writings": []
 }
