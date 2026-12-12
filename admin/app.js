@@ -8,6 +8,39 @@ async function call(path,opts={}) {
  if(!r.ok) throw new Error(d.error||"Request failed");
  return d;
 }
+
+async function uploadCoverImage(file) {
+  if (!file) return null;
+
+  const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+  if (!allowedTypes.includes(file.type)) {
+    throw new Error("Please select a JPG, PNG or WEBP image.");
+  }
+
+  if (file.size > 4 * 1024 * 1024) {
+    throw new Error("Please choose an image smaller than 4 MB.");
+  }
+
+  const base64 = await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split(",")[1]);
+    reader.onerror = () => reject(new Error("Could not read image."));
+    reader.readAsDataURL(file);
+  });
+
+  const result = await call("/api/upload-image", {
+    method: "POST",
+    body: JSON.stringify({
+      filename: file.name,
+      contentType: file.type,
+      content: base64
+    })
+  });
+
+  return result.imageUrl;
+}
+
 async function load(){
  const me=await call("/api/me"); $("account").textContent="Signed in as "+me.login;
  const d=await call("/api/writings"); writings=d.data.writings||[]; render();
