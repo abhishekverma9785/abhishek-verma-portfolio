@@ -98,6 +98,14 @@
       max-width: 420px;
     }
 
+    .category-empty {
+      grid-column: 1 / -1;
+      padding: 28px 0;
+      color: #716b63;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
     @media (max-width: 700px) {
       .about {
         padding: 65px 6%;
@@ -135,7 +143,7 @@
   <header class="site-header">
     <a class="logo" href="#home" aria-label="Abhishek Verma home">AV<span>.</span></a>
 
-    <button class="menu-btn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <button class="menu-btn" aria-label="Open navigation" aria-expanded="false" type="button">☰</button>
 
     <nav class="nav" id="nav">
       <a href="#home">Home</a>
@@ -151,8 +159,9 @@
 
   <main>
 
-    <!-- HOMEPAGE HERO -->
+    <!-- HERO -->
     <section class="hero" id="home">
+
       <div class="hero-copy">
         <p class="eyebrow">HINDI WRITER · STORYTELLER · SCREENWRITER</p>
 
@@ -180,25 +189,34 @@
         </div>
       </div>
 
-      
-<div class="hero-art" aria-label="A writer's desk illustration">
-</div>
+      <div class="hero-art" role="img" aria-label="A writer's desk illustration"></div>
 
       <div class="hero-index">
         WORDS · STORIES · EVERYTHING IN BETWEEN
         <span>— EST. 2026</span>
       </div>
+
     </section>
 
+    <!-- INTRODUCTION -->
     <section class="intro">
       <p class="section-label">01 / THE WRITING</p>
 
       <div class="intro-text">
-        <p>मैं उन बातों को लिखता हूँ जो कहे जाने के बाद भी अधूरी रह जाती हैं। रिश्तों की खामोशी, शहर की रातें, इंतज़ार, उम्मीद और वे छोटे-छोटे पल जिन्हें हम अक्सर जी तो लेते हैं, मगर दर्ज नहीं कर पाते।</p>
-        <p class="intro-small">My work moves between the personal and the everyday — always looking for the story beneath the surface.</p>
+        <p>
+          मैं उन बातों को लिखता हूँ जो कहे जाने के बाद भी अधूरी रह जाती हैं।
+          रिश्तों की खामोशी, शहर की रातें, इंतज़ार, उम्मीद और वे छोटे-छोटे पल
+          जिन्हें हम अक्सर जी तो लेते हैं, मगर दर्ज नहीं कर पाते।
+        </p>
+
+        <p class="intro-small">
+          My work moves between the personal and the everyday —
+          always looking for the story beneath the surface.
+        </p>
       </div>
     </section>
 
+    <!-- SELECTED WORK -->
     <section class="work-section" id="selected-work">
 
       <div class="section-head">
@@ -206,132 +224,100 @@
           <p class="section-label">02 / SELECTED WORK</p>
           <h2>Words in<br><em>different forms.</em></h2>
         </div>
-        <p class="section-aside">A selection of writing, experiments and stories. Some pieces are excerpts; more work can be shared on request.</p>
+
+        <p class="section-aside">
+          A selection of writing, experiments and stories.
+          New work is added regularly.
+        </p>
       </div>
 
+      <!-- POETRY AND PROSE -->
       <section class="portfolio-category" id="poetry">
         <div class="category-heading">
           <span class="category-no">01</span>
+
           <div>
             <p class="tag">कविता · गद्य · नज़्म</p>
             <h3>Poetry <em>& Prose</em></h3>
           </div>
+
           <p class="category-note">For the things that stay with us.</p>
         </div>
 
         <div class="writing-grid" data-content-category="poetry">
-          <article class="card" data-category="poetry">
-            <p class="tag">गद्य / REFLECTION</p>
-            <h4>मैं कहानी सुकून की हूँ</h4>
-            <p>मैं कहानी सुकून की हूँ और ज़माना जल्दी में है...</p>
-            <button class="read-more" data-title="मैं कहानी सुकून की हूँ" data-content="मैं कहानी सुकून की हूँ और ज़माना जल्दी में है। एक अरसा हो गया था मेरी उससे बात हुए। उसकी आवाज़ सुने। वह अब लहर नहीं बची थी, बल्कि किसी तालाब की तरह स्थिर हो गई थी।">Read excerpt ↗</button>
-          </article>
-
-          <article class="card featured" data-category="poetry">
-            <p class="tag">कविता / MOOD PIECE</p>
-            <h4>अमावस का इंतज़ार</h4>
-            <p>मैं अमावस के गुजरने के बाद इंतज़ार में था...</p>
-            <button class="read-more" data-title="अमावस का इंतज़ार" data-content="मैं अमावस के गुजरने के बाद इंतज़ार में था। पर अमावस गुज़र नहीं रही थी। वह मेरे आस-पास ही कहीं ठहर गई थी। वह मुझे देखना चाहती थी, इंतज़ार करते हुए।">Read excerpt ↗</button>
-          </article>
-
-          <article class="card">
-            <p class="tag">निजी लेखन / DIARY</p>
-            <h4>शहर, रात और मैं</h4>
-            <p>कुछ रातें ऐसी होती हैं जिनमें शहर सोता नहीं...</p>
-            <button class="read-more" data-title="शहर, रात और मैं" data-content="कुछ रातें ऐसी होती हैं जिनमें शहर सोता नहीं, बस अपनी आवाज़ थोड़ी धीमी कर लेता है। उन्हीं रातों में कुछ बातें अपने आप लौट आती हैं।">Read excerpt ↗</button>
-          </article>
+          <p class="category-empty">रचनाएँ जल्द ही यहाँ पढ़ने के लिए उपलब्ध होंगी।</p>
         </div>
       </section>
 
+      <!-- STORIES -->
       <section class="portfolio-category" id="stories">
         <div class="category-heading">
           <span class="category-no">02</span>
+
           <div>
             <p class="tag">लघुकथा · कथा · फिक्शन</p>
             <h3>Short <em>Stories</em></h3>
           </div>
+
           <p class="category-note">Small worlds, complicated people.</p>
         </div>
 
         <div class="writing-grid" data-content-category="stories">
-          <article class="card">
-            <p class="tag">SHORT FICTION</p>
-            <h4>वह जो ठहर गया</h4>
-            <p>इंतज़ार हमेशा किसी के आने का नहीं होता...</p>
-            <button class="read-more" data-title="वह जो ठहर गया" data-content="इंतज़ार हमेशा किसी के आने का नहीं होता। कभी-कभी हम किसी बीते हुए पल के लौटने का इंतज़ार करते रहते हैं।">Read excerpt ↗</button>
-          </article>
-
-          <article class="card">
-            <p class="tag">MICRO FICTION</p>
-            <h4>आसमान</h4>
-            <p>एक आईना, एक नाम और अपने होने की नई परिभाषा।</p>
-            <span class="work-status">Selected concept · Full story available on request</span>
-          </article>
+          <p class="category-empty">कहानियाँ जल्द ही यहाँ पढ़ने के लिए उपलब्ध होंगी।</p>
         </div>
       </section>
 
+      <!-- SCREENWRITING -->
       <section class="portfolio-category" id="screenwriting">
         <div class="category-heading">
           <span class="category-no">03</span>
+
           <div>
             <p class="tag">पटकथा · संवाद · कहानी</p>
             <h3>Screen<em>writing</em></h3>
           </div>
+
           <p class="category-note">Stories built for the screen.</p>
         </div>
 
         <div class="writing-grid" data-content-category="screenwriting">
-          <article class="card featured">
-            <p class="tag">SHORT-FILM SCREENPLAY</p>
-            <h4>उंगलियां</h4>
-            <p>Landour की पाइन, स्मृतियाँ और उन चीज़ों की कहानी जिन्हें छूकर भी हम पकड़ नहीं पाते।</p>
-            <span class="work-status">Festival-style screenplay project · Synopsis and notes available on request</span>
-          </article>
-
-          <article class="card">
-            <p class="tag">SCRIPT DEVELOPMENT</p>
-            <h4>Hindi storytelling scripts</h4>
-            <p>Character-led narratives, conversational dialogue and short-form video scripts.</p>
-            <span class="work-status">Available for commissioned projects</span>
-          </article>
+          <p class="category-empty">पटकथाएँ जल्द ही यहाँ उपलब्ध होंगी।</p>
         </div>
       </section>
 
+      <!-- ARTICLES -->
       <section class="portfolio-category" id="articles">
         <div class="category-heading">
           <span class="category-no">04</span>
+
           <div>
             <p class="tag">विचार · लेख · डिजिटल कंटेंट</p>
             <h3>Articles <em>& Blogs</em></h3>
           </div>
+
           <p class="category-note">Clear ideas, thoughtful language.</p>
         </div>
 
         <div class="writing-grid" data-content-category="articles">
-          <article class="card">
-            <p class="tag">OPINION / CULTURE</p>
-            <h4>रिश्तों में संवाद की जगह</h4>
-            <p>एक विचारात्मक लेख का नमूना — संवाद, गलतफहमियों और रोज़मर्रा के रिश्तों पर।</p>
-            <span class="work-status">Writing sample concept · Commissioned articles welcome</span>
-          </article>
-
-          <article class="card">
-            <p class="tag">BRAND / DIGITAL COPY</p>
-            <h4>Hindi that sounds human</h4>
-            <p>Audience-first Hindi copy for campaigns, websites, social media and digital storytelling.</p>
-            <span class="work-status">Available for commissioned projects</span>
-          </article>
+          <p class="category-empty">लेख और ब्लॉग जल्द ही यहाँ उपलब्ध होंगे।</p>
         </div>
       </section>
 
     </section>
 
+    <!-- QUOTE -->
     <section class="quote">
       <span>“</span>
-      <blockquote>लिखना शायद उन चीज़ों को बचा लेना है,<br>जिन्हें वक़्त भूल जाना चाहता है।</blockquote>
+
+      <blockquote>
+        लिखना शायद उन चीज़ों को बचा लेना है,<br>
+        जिन्हें वक़्त भूल जाना चाहता है।
+      </blockquote>
+
       <small>— Abhishek Verma</small>
     </section>
 
+    <!-- ABOUT -->
     <section class="about" id="about">
       <p class="section-label">03 / लेखक के बारे में</p>
 
@@ -339,19 +325,37 @@
         <h2>शब्द, संसार<br><em>और उनके दरमियान।</em></h2>
 
         <div>
-          <p>मैं अभिषेक वर्मा हूँ। लिखना मेरे लिए केवल शब्दों को पन्नों पर उतारना नहीं, बल्कि उन एहसासों को आवाज़ देना है जिन्हें अक्सर हम कह नहीं पाते।</p>
+          <p>
+            मैं अभिषेक वर्मा हूँ। लिखना मेरे लिए केवल शब्दों को पन्नों पर
+            उतारना नहीं, बल्कि उन एहसासों को आवाज़ देना है जिन्हें अक्सर
+            हम कह नहीं पाते।
+          </p>
 
-          <p>मेरी लेखनी प्रेम, रिश्तों, अकेलेपन, शहरों, यादों और ज़िंदगी के उन छोटे-छोटे लम्हों के इर्द-गिर्द घूमती है, जो गुज़र तो जाते हैं, मगर भीतर कहीं ठहर जाते हैं।</p>
+          <p>
+            मेरी लेखनी प्रेम, रिश्तों, अकेलेपन, शहरों, यादों और ज़िंदगी के
+            उन छोटे-छोटे लम्हों के इर्द-गिर्द घूमती है, जो गुज़र तो जाते हैं,
+            मगर भीतर कहीं ठहर जाते हैं।
+          </p>
 
-          <p>मैं कविताएँ लिखता हूँ, कहानियाँ कहता हूँ, ख़त लिखता हूँ और कभी-कभी सिनेमा के लिए किरदारों और उनके संसार को शब्द देता हूँ।</p>
+          <p>
+            मैं कविताएँ लिखता हूँ, कहानियाँ कहता हूँ, ख़त लिखता हूँ और
+            कभी-कभी सिनेमा के लिए किरदारों और उनके संसार को शब्द देता हूँ।
+          </p>
 
-          <p>मेरा विश्वास है कि हर बात का कोई जवाब होना ज़रूरी नहीं और हर कहानी का जल्दी में ख़त्म होना भी। कुछ कहानियाँ बस महसूस किए जाने के लिए होती हैं।</p>
+          <p>
+            मेरा विश्वास है कि हर बात का कोई जवाब होना ज़रूरी नहीं और
+            हर कहानी का जल्दी में ख़त्म होना भी। कुछ कहानियाँ बस महसूस
+            किए जाने के लिए होती हैं।
+          </p>
 
-          <p class="about-hindi">क्योंकि मैं कहानी सुकून की हूँ और ज़माना जल्दी में है।</p>
+          <p class="about-hindi">
+            क्योंकि मैं कहानी सुकून की हूँ और ज़माना जल्दी में है।
+          </p>
         </div>
       </div>
     </section>
 
+    <!-- SERVICES -->
     <section class="services" id="services">
       <p class="section-label">04 / SERVICES</p>
 
@@ -370,45 +374,65 @@
         <div>
           <span>01</span>
           <h3>Creative Writing & Ghostwriting</h3>
-          <p>Personal letters, poetry, prose, essays, memoirs and stories written with an individual voice.</p>
+          <p>
+            Personal letters, poetry, prose, essays, memoirs and stories
+            written with an individual voice.
+          </p>
         </div>
 
         <div>
           <span>02</span>
           <h3>Screenwriting & Dialogue</h3>
-          <p>Short-film scripts, screenplay development, character-driven narratives and dialogues.</p>
+          <p>
+            Short-film scripts, screenplay development,
+            character-driven narratives and dialogues.
+          </p>
         </div>
 
         <div>
           <span>03</span>
           <h3>Articles, Blogs & Editorial</h3>
-          <p>Thoughtful Hindi and English articles, blogs, researched content and editorial assignments.</p>
+          <p>
+            Thoughtful Hindi and English articles, blogs,
+            researched content and editorial assignments.
+          </p>
         </div>
 
         <div>
           <span>04</span>
           <h3>Brand & Digital Storytelling</h3>
-          <p>Website content, social media captions, brand narratives and campaign copy.</p>
+          <p>
+            Website content, social media captions,
+            brand narratives and campaign copy.
+          </p>
         </div>
 
       </div>
     </section>
 
+    <!-- CONTACT -->
     <section class="contact" id="contact">
       <p class="section-label">05 / WORK WITH ME</p>
+
       <h2>Have a story<br><em>to tell?</em></h2>
-      <p>For writing assignments, collaborations, publication enquiries or script development, get in touch.</p>
+
+      <p>
+        For writing assignments, collaborations, publication enquiries
+        or script development, get in touch.
+      </p>
 
       <a href="mailto:abhiverma.writes@gmail.com">
         abhiverma.writes@gmail.com
       </a>
 
       <div class="social-links">
-        <a href="https://www.instagram.com/__abhi_verma" target="_blank" rel="noopener noreferrer">
+        <a href="https://www.instagram.com/__abhi_verma"
+           target="_blank" rel="noopener noreferrer">
           Instagram ↗
         </a>
 
-        <a href="https://www.linkedin.com/in/abhi9785/" target="_blank" rel="noopener noreferrer">
+        <a href="https://www.linkedin.com/in/abhi9785/"
+           target="_blank" rel="noopener noreferrer">
           LinkedIn ↗
         </a>
       </div>
@@ -416,22 +440,12 @@
 
   </main>
 
+  <!-- FOOTER -->
   <footer>
     <span>© <span id="year"></span> Abhishek Verma</span>
     <span>लिखते रहना। / Keep writing.</span>
     <a href="#home">Back to top ↑</a>
   </footer>
-
-  <div class="modal" id="modal" aria-hidden="true">
-    <div class="modal-backdrop" data-close></div>
-
-    <article class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button class="modal-close" data-close aria-label="Close">×</button>
-      <p class="tag">SELECTED WRITING</p>
-      <h2 id="modal-title"></h2>
-      <p id="modal-content"></p>
-    </article>
-  </div>
 
   <script src="config.js"></script>
   <script src="script.js"></script>
