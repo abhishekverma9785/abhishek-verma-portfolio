@@ -9,5 +9,5 @@ window.PORTFOLIO_CONFIG = {
   branch: "main",
   contentPath: "content/writings.json",
   githubClientId: "YOUR_GITHUB_OAUTH_APP_CLIENT_ID",
-  oauthWorkerUrl: "https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev"
+  oauthWorkerUrl: "https://abhishek-writing-dashboard.av984651.workers.dev"
 };
