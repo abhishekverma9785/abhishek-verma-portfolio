@@ -13,14 +13,62 @@ async function load(){
  const d=await call("/api/writings"); writings=d.data.writings||[]; render();
  $("login").hidden=true;$("editor").hidden=false;status("You are signed in. Add a new piece below.");
 }
+
 function render(){
- $("items").innerHTML="";
- writings.forEach((w,i)=>{const el=document.createElement("div");el.className="item";
- const t=document.createElement("strong");t.textContent=w.title;
- const s=document.createElement("small");s.textContent=" · "+w.category+" · "+w.status;
- const b=document.createElement("button");b.className="secondary";b.textContent="Edit";b.onclick=()=>{ $("title").value=w.title;$("category").value=w.category;$("excerpt").value=w.excerpt;$("body").value=w.body;$("published").checked=w.status==="published";$("save").dataset.edit=String(i);window.scrollTo({top:0,behavior:"smooth"});};
- el.append(t,s,b);$("items").append(el);});
+  $("items").innerHTML="";
+
+  writings.forEach((w,i)=>{
+    const el=document.createElement("div");
+    el.className="item";
+
+    const t=document.createElement("strong");
+    t.textContent=w.title;
+
+    const s=document.createElement("small");
+    s.textContent=" · "+w.category+" · "+w.status;
+
+    const b=document.createElement("button");
+    b.className="secondary";
+    b.textContent="Edit";
+    b.onclick=()=>{
+      $("title").value=w.title;
+      $("category").value=w.category;
+      $("excerpt").value=w.excerpt;
+      $("body").value=w.body;
+      $("published").checked=w.status==="published";
+      $("save").dataset.edit=String(i);
+      window.scrollTo({top:0,behavior:"smooth"});
+    };
+
+    const del=document.createElement("button");
+    del.className="secondary";
+    del.textContent="Delete";
+
+    del.onclick=async()=>{
+      if(!confirm("Are you sure you want to delete this writing?")) return;
+
+      const previous=[...writings];
+      writings=writings.filter((item,index)=>index!==i);
+      render();
+
+      try{
+        await call("/api/writings",{
+          method:"POST",
+          body:JSON.stringify({writings})
+        });
+        status("Writing deleted successfully.");
+      }catch(e){
+        writings=previous;
+        render();
+        status("Delete failed: "+e.message);
+      }
+    };
+
+    el.append(t,s,b,del);
+    $("items").append(el);
+  });
 }
+
 $("login").onclick=()=>location.href=api+"/auth/login";
 $("save").onclick=async()=>{
  const title=$("title").value.trim(),body=$("body").value.trim();
