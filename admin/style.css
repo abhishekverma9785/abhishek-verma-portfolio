@@ -1,1 +1,57 @@
 *{box-sizing:border-box}body{margin:0;background:#f4f0e8;color:#28251f;font-family:Arial,sans-serif}.wrap{max-width:850px;margin:auto;padding:28px 20px}header,.toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px}header{font-size:12px;letter-spacing:.12em}a{color:inherit}.panel{background:#fffdf8;margin:55px auto;padding:clamp(24px,6vw,58px);border:1px solid #e4ddd0;max-width:760px}.eyebrow{letter-spacing:.18em;font-size:11px}h1{font:clamp(42px,8vw,72px)/1.05 Georgia,serif;margin:18px 0}h1 em{color:#947b59}p{line-height:1.65}button{border:0;background:#28251f;color:white;padding:13px 20px;cursor:pointer;margin:12px 0}button.secondary{background:#ded6c8;color:#28251f}label{display:block;margin:20px 0;font-weight:600}input:not([type=checkbox]),select,textarea{display:block;width:100%;margin-top:8px;padding:13px;border:1px solid #d8d0c3;background:#fffdf8;font:inherit}textarea{resize:vertical}.check{display:flex;align-items:center;gap:10px}.check input{width:auto}.toolbar{margin:28px 0}.item{border-top:1px solid #ddd4c6;padding:15px 0}.item small{color:#766c5e}footer{text-align:center;font-size:12px;color:#766c5e} [hidden]{display:none!important}
+
+.editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.editor-toolbar button {
+  padding: 8px 14px;
+  border: 1px solid #d8cbb8;
+  border-radius: 6px;
+  background: #f5efe5;
+  color: #493b2d;
+  cursor: pointer;
+}
+
+.editor-toolbar button:hover {
+  background: #e9ddca;
+}
+
+.writing-editor {
+  min-height: 300px;
+  padding: 18px;
+  border: 1px solid #d8cbb8;
+  border-radius: 8px;
+  background: #fffdf9;
+  color: #302820;
+  font-size: 17px;
+  line-height: 1.9;
+  outline: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.writing-editor:empty::before {
+  content: attr(data-placeholder);
+  color: #a99d8e;
+}
+
+.writing-editor:focus {
+  border-color: #9b8061;
+}
+
+.writing-editor h2 {
+  font-size: 24px;
+  margin: 18px 0 10px;
+}
+
+.writing-editor blockquote {
+  margin: 16px 0;
+  padding-left: 16px;
+  border-left: 3px solid #b49a78;
+  color: #75624e;
+  font-style: italic;
+}
