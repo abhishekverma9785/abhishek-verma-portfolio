@@ -124,12 +124,24 @@ def make_page(item):
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="{page_url}">
 
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="{html.escape(title, quote=True)}">
-  <meta property="og:description"
-        content="{html.escape(description, quote=True)}">
-  <meta property="og:url" content="{page_url}">
-  <meta property="og:site_name" content="{AUTHOR}">
+ 
+<meta property="og:type" content="article">
+<meta property="og:title" content="{html.escape(title, quote=True)}">
+<meta property="og:description"
+      content="{html.escape(description, quote=True)}">
+<meta property="og:url" content="{page_url}">
+<meta property="og:site_name" content="{AUTHOR}">
+<meta property="og:locale" content="hi_IN">
+
+{f'<meta property="og:image" content="{html.escape(str(item["coverImage"]), quote=True)}">' if item.get("coverImage") else ''}
+
+<meta name="twitter:card"
+      content="{'summary_large_image' if item.get('coverImage') else 'summary'}">
+<meta name="twitter:title" content="{html.escape(title, quote=True)}">
+<meta name="twitter:description"
+      content="{html.escape(description, quote=True)}">
+{f'<meta name="twitter:image" content="{html.escape(str(item["coverImage"]), quote=True)}">' if item.get("coverImage") else ''}
+
 
   <script type="application/ld+json">
   {json.dumps(structured_data, ensure_ascii=False, indent=2)}
