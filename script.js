@@ -63,7 +63,7 @@
     const article = document.createElement("article");
     article.className = "card";
 
-    if (item.featured) {
+    if (item.featured === true) {
       article.classList.add("featured");
     }
 
@@ -96,12 +96,10 @@
 
     // Title
     const heading = document.createElement("h4");
-
     heading.textContent = item.title;
 
     // Excerpt
     const excerpt = document.createElement("p");
-
     excerpt.textContent = item.excerpt || "";
 
     // Reading link
@@ -112,6 +110,7 @@
       "reading.html?id=" + encodeURIComponent(item.id);
 
     readLink.textContent = "Read full piece ↗";
+
     readLink.setAttribute(
       "aria-label",
       "Read " + item.title
@@ -130,6 +129,7 @@
     const owner = config.owner;
     const repo = config.repo;
     const branch = config.branch || "main";
+
     const contentPath =
       config.contentPath || "content/writings.json";
 
@@ -167,19 +167,57 @@
         ? data.writings
         : [];
 
-      // Remove any old dynamically generated cards.
+      // Remove previously generated cards.
       document
         .querySelectorAll("[data-published-id]")
         .forEach(card => card.remove());
 
-      // Show only published entries.
+      // Only show published entries.
       const published = writings.filter(item =>
         item &&
         item.status === "published" &&
         categories[item.category]
       );
 
-      // Add each writing to its correct category.
+      // -----------------------------------------
+      // 5A. FEATURED WRITING
+      // -----------------------------------------
+
+      const featuredGrid = document.querySelector(
+        "[data-featured-writing]"
+      );
+
+      const featuredWritings = published.filter(
+        item => item.featured === true
+      );
+
+      if (featuredGrid) {
+        featuredGrid.innerHTML = "";
+
+        if (featuredWritings.length === 0) {
+          const emptyMessage = document.createElement("p");
+
+          emptyMessage.className = "category-empty";
+          emptyMessage.textContent =
+            "चुनिंदा रचनाएँ जल्द ही यहाँ पढ़ने के लिए उपलब्ध होंगी।";
+
+          featuredGrid.appendChild(emptyMessage);
+
+        } else {
+          featuredWritings.forEach(item => {
+            const card = createWritingCard(item);
+
+            if (card) {
+              featuredGrid.appendChild(card);
+            }
+          });
+        }
+      }
+
+      // -----------------------------------------
+      // 5B. REGULAR WRITING CATEGORIES
+      // -----------------------------------------
+
       published.forEach(item => {
         const grid = document.querySelector(
           `[data-content-category="${item.category}"]`
@@ -191,7 +229,7 @@
 
         if (!card) return;
 
-        // Remove placeholder when the first writing appears.
+        // Remove placeholder when first writing appears.
         const emptyMessage =
           grid.querySelector(".category-empty");
 
