@@ -92,11 +92,12 @@ def make_page(item):
         "@type": "Article",
         "headline": title,
         "description": description,
-        "author": {
-            "@type": "Person",
-            "name": AUTHOR,
-            "url": BASE_URL
-        },
+       "author": {
+    "@type": "Person",
+    "@id": f"{BASE_URL}/about.html#author",
+    "name": AUTHOR,
+    "url": f"{BASE_URL}/about.html"
+},
         "mainEntityOfPage": page_url,
         "dateModified": published_date or None,
         "image": item.get("coverImage") or None,
