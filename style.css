@@ -219,7 +219,8 @@ p {
   display: block;
   width: 100%;
   height: auto;
-  max-width: 100%;
+  max-width: none;
+  max-height: none;
   object-fit: contain;
   object-position: center;
   border-radius: 4px;
