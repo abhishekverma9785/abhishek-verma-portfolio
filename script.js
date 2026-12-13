@@ -106,8 +106,7 @@
     const readLink = document.createElement("a");
 
     readLink.className = "read-more";
-    readLink.href =
-      "reading.html?id=" + encodeURIComponent(item.id);
+    readLink.href = "writings/" + encodeURIComponent(item.id) + ".html";
 
     readLink.textContent = "Read full piece ↗";
 
