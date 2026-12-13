@@ -1,1 +1,41 @@
 
+name: Generate Individual Writing Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "content/writings.json"
+      - ".github/workflows/publish-writings.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  generate-pages:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Generate writing pages
+        run: python scripts/generate_writings.py
+
+      - name: Commit generated pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add writings
+          git add sitemap.xml
+          git diff --cached --quiet || git commit -m "Generate individual writing pages"
+          git push
+
