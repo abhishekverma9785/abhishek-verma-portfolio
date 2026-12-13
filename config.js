@@ -1,6 +1,7 @@
+
 window.PORTFOLIO_CONFIG = {
-  owner: "abhishekverma9785",
-  repo: "abhishek-verma-portfolio",
+  owner: "avwrites",
+  repo: "avwrites.github.io",
   branch: "main",
   contentPath: "content/writings.json",
   githubClientId: "Ov23li7tqwaaQwriVboD",
