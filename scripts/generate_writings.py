@@ -221,16 +221,18 @@ def make_page(item):
     }}
 
     
-.reading-cover {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: none;
-  object-fit: contain;
-  object-position: center center;
-  margin: 35px auto;
-  border-radius: 4px;
-}
+
+    .reading-cover {{
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: none;
+      object-fit: contain;
+      object-position: center center;
+      margin: 35px auto;
+      border-radius: 4px;
+    }}
+
 
     .reading-body {{
       max-width: 720px;
