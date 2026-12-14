@@ -1,6 +1,17 @@
 {
   "writings": [
     {
+      "id": "d313ed97-8f92-46fb-9165-247316279024",
+      "title": "कविताएँ बस सुंदर झूठ होती हैं।",
+      "category": "poetry",
+      "excerpt": "मैंने कितना कुछ छोड़ दिया है और तुमने कितना कुछ जकड़ रखा है।",
+      "body": "<h1>कविताएँ बस सुंदर झूठ होती हैं।</h1><p>मैंने सिगरेट पीना कम कर दिया।</p><p>मैं अब उस चिड़िया का</p><p>इंतज़ार नहीं करता</p><p>जो पिछले अट्ठासी दिनों से</p><p>मेरी खिड़की पर नहीं आयी।</p><p>मैं अब समानांतर रेखाओं के</p><p>यूँ इतना करीब आ</p><p>अनंत पर मिल जाने वाली</p><p>अवधारणा पर भी यक़ीन नहीं करता।</p><p>मैं उस दिन अपने</p><p>साथ चलते हुए</p><p>जाने-अनजाने</p><p>एक दूसरे से टकरा जाने को भी</p><p>याद नहीं करता।</p><p>मैंने कितना कुछ छोड़ दिया है</p><p>और तुमने कितना कुछ जकड़ रखा है।</p><p>हम दोनों कितना कुछ भूल चुके हैं</p><p>और कितना कुछ याद रखा है।</p><p>तुम शायद बोलना भूल गई</p><p>और मैंने ये याद रख लिया कि</p><p>\"कविताएँ बस सुंदर झूठ होती हैं।\"</p><p><br></p><p>~ Abhishek Verma</p>",
+      "coverImage": "https://raw.githubusercontent.com/avwrites/avwrites.github.io/main/images/1797275794283-Rainy-Window--Melancholy-Verses.png",
+      "featured": false,
+      "status": "published",
+      "updatedAt": "2026-12-14T19:16:37.600Z"
+    },
+    {
       "id": "86101673-4564-4ac5-9fc1-9f4f9e817767",
       "title": "क़फ़स",
       "category": "poetry",
@@ -9,8 +20,7 @@
       "coverImage": "https://raw.githubusercontent.com/avwrites/avwrites.github.io/main/images/1797268027198-Bougainvillea-at-the-Forgotten-Door.png",
       "featured": false,
       "status": "published",
-      "updatedAt": "2026-12-14T17:07:10.880Z",
-      "publishedAt": "2026-12-14T17:07:10.880Z"
+      "updatedAt": "2026-12-14T17:07:10.880Z"
     },
     {
       "id": "2fc6eef3-bdbc-4b68-8873-83a5be76149e",
@@ -21,8 +31,7 @@
       "coverImage": "https://raw.githubusercontent.com/avwrites/avwrites.github.io/main/images/1797266662455---------_--------------------------.png",
       "featured": false,
       "status": "published",
-      "updatedAt": "2026-12-14T17:01:08.902Z",
-      "publishedAt": "2026-12-14T17:01:08.902Z"
+      "updatedAt": "2026-12-14T17:01:08.902Z"
     },
     {
       "id": "5eaa25c2-2c25-4457-ad09-a745a3f41754",
@@ -33,8 +42,7 @@
       "coverImage": "https://raw.githubusercontent.com/avwrites/avwrites.github.io/main/images/1797265953703-The-Third-Button_-A-Poetic-Memory.png",
       "featured": false,
       "status": "published",
-      "updatedAt": "2026-12-14T16:32:37.704Z",
-      "publishedAt": "2026-12-14T16:32:37.704Z"
+      "updatedAt": "2026-12-14T16:32:37.704Z"
     },
     {
       "id": "9bc51e95-5cb3-4f21-945c-2e5367676d77",
@@ -45,8 +53,7 @@
       "coverImage": "https://raw.githubusercontent.com/avwrites/avwrites.github.io/main/images/1797265536338-----_-A-Snowy-Farewell.png",
       "featured": false,
       "status": "published",
-      "updatedAt": "2026-12-14T16:25:39.676Z",
-      "publishedAt": "2026-12-14T16:25:39.676Z"
+      "updatedAt": "2026-12-14T16:25:39.676Z"
     },
     {
       "id": "ca806bdb-2648-4423-9db4-fb5117a98c15",
@@ -57,8 +64,7 @@
       "coverImage": "https://raw.githubusercontent.com/avwrites/avwrites.github.io/main/images/1797264434620-Moonlit------on-the-Rooftop.png",
       "featured": false,
       "status": "published",
-      "updatedAt": "2026-12-14T16:07:18.163Z",
-      "publishedAt": "2026-12-14T16:07:18.163Z"
+      "updatedAt": "2026-12-14T16:07:18.163Z"
     },
     {
       "id": "bed64b5a-5452-455b-afda-b3252219614e",
@@ -69,8 +75,7 @@
       "coverImage": "https://raw.githubusercontent.com/avwrites/avwrites.github.io/main/images/1797263746748-Fingertips-in-the-Mist.png",
       "featured": false,
       "status": "published",
-      "updatedAt": "2026-12-14T15:55:52.092Z",
-      "publishedAt": "2026-12-14T15:55:52.092Z"
+      "updatedAt": "2026-12-14T15:55:52.092Z"
     },
     {
       "id": "750cf550-79a2-4742-bfd2-de09d5b78e83",
@@ -81,8 +86,7 @@
       "coverImage": "https://raw.githubusercontent.com/avwrites/avwrites.github.io/main/images/1797260825282-Contemplation-Beneath-the-Moonlit-Sky.png",
       "featured": false,
       "status": "published",
-      "updatedAt": "2026-12-14T15:07:09.119Z",
-      "publishedAt": "2026-12-14T15:07:09.119Z"
+      "updatedAt": "2026-12-14T15:07:09.119Z"
     },
     {
       "id": "22c68e66-cdfe-4917-a398-f618a54db52f",
@@ -93,8 +97,7 @@
       "coverImage": "https://raw.githubusercontent.com/abhishekverma9785/abhishek-verma-portfolio/main/images/1797088700499-Indian-Coffee-House-Reverie.png",
       "featured": true,
       "status": "published",
-      "updatedAt": "2026-12-14T14:20:43.126Z",
-      "publishedAt": "2026-12-14T14:20:43.126Z"
+      "updatedAt": "2026-12-14T14:20:43.126Z"
     }
   ]
 }
