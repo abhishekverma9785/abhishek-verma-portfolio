@@ -1258,3 +1258,17 @@ button:focus-visible {
     padding: 25px;
   }
 }
+/* FIX: SHOW COMPLETE COVER IMAGES ON DESKTOP */
+
+.card .cover-image,
+.featured-grid .card .cover-image,
+.featured-grid .card:nth-child(n + 2) .cover-image,
+.reading-cover {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center center;
+}
