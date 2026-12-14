@@ -2,6 +2,7 @@
 import json
 import re
 import html
+from datetime import datetime, timezone
 from pathlib import Path
 from html.parser import HTMLParser
 from xml.etree import ElementTree as ET
@@ -55,7 +56,25 @@ def clean_text(value):
     return re.sub(r"\s+", " ", str(value or "")).strip()
 
 
-def make_page(item):
+def parse_date(value):
+    if not value:
+        return datetime.min.replace(tzinfo=timezone.utc)
+
+    try:
+        parsed = datetime.fromisoformat(
+            str(value).replace("Z", "+00:00")
+        )
+
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+
+        return parsed.astimezone(timezone.utc)
+
+    except (ValueError, TypeError):
+        return datetime.min.replace(tzinfo=timezone.utc)
+
+
+def make_page(item, previous_item=None, next_item=None):
     writing_id = str(item["id"])
     title = clean_text(item.get("title")) or "Untitled"
     excerpt = clean_text(item.get("excerpt"))
@@ -65,41 +84,70 @@ def make_page(item):
     page_url = f"{BASE_URL}/writings/{writing_id}.html"
 
     description = excerpt or f"Read {title} by {AUTHOR}."
-
     description = description[:300]
 
     cover = ""
+
     if item.get("coverImage"):
-        image_url = html.escape(str(item["coverImage"]), quote=True)
+        image_url = html.escape(
+            str(item["coverImage"]), quote=True
+        )
+
         cover = f"""
         <img class="reading-cover"
              src="{image_url}"
              alt="{html.escape(title, quote=True)}">
         """
 
-    published_date = item.get("updatedAt", "")
+    published_date = item.get("publishedAt", "")
+
     date_html = ""
 
     if published_date:
         date_html = f"""
         <p class="reading-date">
-          Last updated: {html.escape(published_date[:10])}
+          Published: {html.escape(published_date[:10])}
         </p>
         """
+
+    def navigation_link(other_item, label, arrow):
+        if not other_item:
+            return ""
+
+        other_id = html.escape(str(other_item["id"]), quote=True)
+        other_title = html.escape(
+            clean_text(other_item.get("title"))
+        )
+
+        return f"""
+        <a class="reading-nav-link" href="{other_id}.html">
+          <span class="reading-nav-label">{arrow} {label}</span>
+          <span class="reading-nav-title">{other_title}</span>
+        </a>
+        """
+
+    previous_html = navigation_link(
+        previous_item, "Previous Read", "←"
+    )
+
+    next_html = navigation_link(
+        next_item, "Next Read", "→"
+    )
 
     structured_data = {
         "@context": "https://schema.org",
         "@type": "Article",
         "headline": title,
         "description": description,
-       "author": {
-    "@type": "Person",
-    "@id": f"{BASE_URL}/about.html#author",
-    "name": AUTHOR,
-    "url": f"{BASE_URL}/about.html"
-},
+        "author": {
+            "@type": "Person",
+            "@id": f"{BASE_URL}/about.html#author",
+            "name": AUTHOR,
+            "url": f"{BASE_URL}/about.html"
+        },
         "mainEntityOfPage": page_url,
-        "dateModified": published_date or None,
+        "datePublished": published_date or None,
+        "dateModified": item.get("updatedAt") or None,
         "image": item.get("coverImage") or None,
         "inLanguage": "hi"
     }
@@ -124,24 +172,22 @@ def make_page(item):
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="{page_url}">
 
- 
-<meta property="og:type" content="article">
-<meta property="og:title" content="{html.escape(title, quote=True)}">
-<meta property="og:description"
-      content="{html.escape(description, quote=True)}">
-<meta property="og:url" content="{page_url}">
-<meta property="og:site_name" content="{AUTHOR}">
-<meta property="og:locale" content="hi_IN">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{html.escape(title, quote=True)}">
+  <meta property="og:description"
+        content="{html.escape(description, quote=True)}">
+  <meta property="og:url" content="{page_url}">
+  <meta property="og:site_name" content="{AUTHOR}">
+  <meta property="og:locale" content="hi_IN">
 
-{f'<meta property="og:image" content="{html.escape(str(item["coverImage"]), quote=True)}">' if item.get("coverImage") else ''}
+  {f'<meta property="og:image" content="{html.escape(str(item["coverImage"]), quote=True)}">' if item.get("coverImage") else ''}
 
-<meta name="twitter:card"
-      content="{'summary_large_image' if item.get('coverImage') else 'summary'}">
-<meta name="twitter:title" content="{html.escape(title, quote=True)}">
-<meta name="twitter:description"
-      content="{html.escape(description, quote=True)}">
-{f'<meta name="twitter:image" content="{html.escape(str(item["coverImage"]), quote=True)}">' if item.get("coverImage") else ''}
-
+  <meta name="twitter:card"
+        content="{'summary_large_image' if item.get('coverImage') else 'summary'}">
+  <meta name="twitter:title" content="{html.escape(title, quote=True)}">
+  <meta name="twitter:description"
+        content="{html.escape(description, quote=True)}">
+  {f'<meta name="twitter:image" content="{html.escape(str(item["coverImage"]), quote=True)}">' if item.get("coverImage") else ''}
 
   <script type="application/ld+json">
   {json.dumps(structured_data, ensure_ascii=False, indent=2)}
@@ -220,8 +266,6 @@ def make_page(item):
       font: 12px "DM Sans", sans-serif;
     }}
 
-    
-
     .reading-cover {{
       display: block;
       width: 100%;
@@ -232,7 +276,6 @@ def make_page(item):
       margin: 35px auto;
       border-radius: 4px;
     }}
-
 
     .reading-body {{
       max-width: 720px;
@@ -262,6 +305,80 @@ def make_page(item):
       margin: 25px 0;
     }}
 
+    .reading-actions {{
+      max-width: 720px;
+      margin: 65px auto 0;
+      padding-top: 30px;
+      border-top: 1px solid #d7cfc2;
+      font-family: "DM Sans", sans-serif;
+    }}
+
+    .share-heading {{
+      font-size: 13px;
+      color: #716b63;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }}
+
+    .share-buttons {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }}
+
+    .share-button {{
+      display: inline-block;
+      padding: 10px 15px;
+      border: 1px solid #cfc4b5;
+      border-radius: 3px;
+      color: #8c4b3d;
+      text-decoration: none;
+      background: transparent;
+      font: 500 13px "DM Sans", sans-serif;
+      cursor: pointer;
+    }}
+
+    .share-button:hover,
+    .reading-nav-link:hover {{
+      background: #ebe3d7;
+    }}
+
+    .reading-navigation {{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 55px;
+    }}
+
+    .reading-nav-link {{
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 18px;
+      border: 1px solid #d7cfc2;
+      border-radius: 3px;
+      color: #302820;
+      text-decoration: none;
+      min-width: 0;
+    }}
+
+    .reading-nav-label {{
+      color: #8c4b3d;
+      font: 600 11px "DM Sans", sans-serif;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }}
+
+    .reading-nav-title {{
+      font: 16px/1.8 "Noto Serif Devanagari", serif;
+      overflow-wrap: anywhere;
+    }}
+
+    .reading-nav-empty {{
+      visibility: hidden;
+    }}
+
     footer {{
       text-align: center;
       border-top: 1px solid #d7cfc2;
@@ -276,6 +393,10 @@ def make_page(item):
       .reading-body {{ font-size: 18px; line-height: 2.15; }}
       .reading-excerpt {{ font-size: 17px; }}
       .reading-body h2 {{ font-size: 24px; }}
+
+      .reading-navigation {{
+        grid-template-columns: 1fr;
+      }}
     }}
   </style>
 </head>
@@ -302,11 +423,75 @@ def make_page(item):
     <article class="reading-body">
       {body}
     </article>
+
+    <section class="reading-actions">
+      <p class="share-heading">Share this writing</p>
+
+      <div class="share-buttons">
+        <a class="share-button"
+           href="https://api.whatsapp.com/send?text={html.escape(title, quote=True)}%20{page_url}"
+           target="_blank" rel="noopener noreferrer">WhatsApp</a>
+
+        <a class="share-button"
+           href="https://www.facebook.com/sharer/sharer.php?u={page_url}"
+           target="_blank" rel="noopener noreferrer">Facebook</a>
+
+        <a class="share-button"
+           href="https://twitter.com/intent/tweet?text={html.escape(title, quote=True)}&url={page_url}"
+           target="_blank" rel="noopener noreferrer">X</a>
+
+        <button class="share-button" id="copy-link" type="button">
+          Copy Link
+        </button>
+
+        <button class="share-button" id="native-share" type="button">
+          Share
+        </button>
+      </div>
+
+      <nav class="reading-navigation" aria-label="More writings">
+        {previous_html or '<span class="reading-nav-empty"></span>'}
+        {next_html or '<span class="reading-nav-empty"></span>'}
+      </nav>
+    </section>
   </main>
 
   <footer>
     © {AUTHOR} · Written with feeling.
   </footer>
+
+  <script>
+    const pageTitle = {json.dumps(title, ensure_ascii=False)};
+    const pageUrl = window.location.href;
+
+    document.getElementById("copy-link").addEventListener("click", async () => {{
+      const button = document.getElementById("copy-link");
+
+      try {{
+        await navigator.clipboard.writeText(pageUrl);
+        button.textContent = "Link Copied!";
+      }} catch (error) {{
+        window.prompt("Copy this link:", pageUrl);
+      }}
+    }});
+
+    document.getElementById("native-share").addEventListener("click", async () => {{
+      if (navigator.share) {{
+        try {{
+          await navigator.share({{
+            title: pageTitle,
+            url: pageUrl
+          }});
+        }} catch (error) {{
+          if (error.name !== "AbortError") {{
+            window.prompt("Copy this link:", pageUrl);
+          }}
+        }}
+      }} else {{
+        window.prompt("Copy this link:", pageUrl);
+      }}
+    }});
+  </script>
 </body>
 </html>
 """
@@ -329,9 +514,33 @@ def main():
         and item.get("status") == "published"
     ]
 
-    active_files = set()
+    # Assign a stable publication date to existing and new writings.
+    changed = False
 
     for item in published:
+        if not item.get("publishedAt"):
+            item["publishedAt"] = (
+                item.get("updatedAt")
+                or datetime.now(timezone.utc).isoformat()
+            )
+            changed = True
+
+    if changed:
+        DATA_FILE.write_text(
+            json.dumps(data, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8"
+        )
+        print("Saved publication dates to content/writings.json")
+
+    # Latest published writing comes first.
+    published.sort(
+        key=lambda item: parse_date(item.get("publishedAt")),
+        reverse=True
+    )
+
+    active_files = set()
+
+    for index, item in enumerate(published):
         writing_id = str(item["id"])
 
         if not re.fullmatch(r"[a-zA-Z0-9_-]+", writing_id):
@@ -341,18 +550,26 @@ def main():
         filename = f"{writing_id}.html"
         active_files.add(filename)
 
+        # Previous = newer writing; Next = older writing.
+        previous_item = published[index - 1] if index > 0 else None
+        next_item = (
+            published[index + 1]
+            if index < len(published) - 1
+            else None
+        )
+
         output_file = OUTPUT_DIR / filename
-        output_file.write_text(make_page(item), encoding="utf-8")
+        output_file.write_text(
+            make_page(item, previous_item, next_item),
+            encoding="utf-8"
+        )
 
         print(f"Generated: writings/{filename}")
 
     # Remove only obsolete UUID-style generated pages.
     for old_file in OUTPUT_DIR.glob("*.html"):
         if (
-            re.fullmatch(
-                r"[0-9a-fA-F-]{36}\.html",
-                old_file.name
-            )
+            re.fullmatch(r"[0-9a-fA-F-]{36}\.html", old_file.name)
             and old_file.name not in active_files
         ):
             old_file.unlink()
